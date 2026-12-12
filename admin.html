@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalika admin</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#7a1228"><link rel="icon" href="qila.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Mulish:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.k{font-family:'Mulish',sans-serif;color:#33160f;background:#f2e6d2;position:relative;overflow:hidden}
+.d{font-family:'Cormorant Garamond',serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.2%,-1%)}}
+.kb{animation:kb 20s ease-in-out infinite alternate}
+@keyframes sh{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
+.sm{position:absolute;top:0;bottom:0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,236,190,.35),transparent);animation:sh 9s ease-in-out infinite;pointer-events:none}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translateY(560px) rotate(360deg);opacity:0}}
+.pt{position:absolute;top:60px;width:13px;height:13px;border-radius:50% 0 50% 0;background:#c9565f;animation:fall 15s linear infinite;pointer-events:none}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tp{position:absolute;left:-6%;right:-6%;overflow:hidden;white-space:nowrap;border-top:3px solid #d4a24c;border-bottom:3px solid #d4a24c;box-shadow:0 8px 20px rgba(74,10,23,.25)}
+.tr{display:inline-block;animation:run 36s linear infinite}
+.hf{display:inline-block;padding:11px 0}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes shine{0%,60%{left:-120px}100%{left:110%}}
+.bar{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;color:#fff;animation:reveal 1.4s cubic-bezier(.2,.8,.2,1) both;position:relative;overflow:hidden;box-shadow:0 6px 18px rgba(74,10,23,.2)}
+.bar::after{content:'';position:absolute;top:0;bottom:0;width:80px;left:-120px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.cr{animation:bob 2.4s ease-in-out infinite;display:inline-block}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cd{position:relative;background:#fbf3e3;border:1.5px solid #b9772f;border-radius:16px;padding:22px;box-shadow:0 10px 24px rgba(74,10,23,.12);animation:rise .9s ease both}
+.md{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#33160f;flex:none}
+.ch{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800;color:#fff}
+.rw{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #e6d3ae}
+.sh{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;border:1.5px solid #b9772f;cursor:pointer;transition:transform .25s,background .25s}
+.sh:hover{transform:scale(1.08);background:#f0dfbb}
+.tb{cursor:pointer;padding:12px 28px;border-radius:99px;border:1.5px solid #b9772f;font-weight:800;font-size:14px;color:#7a1228;transition:all .3s}
+#rf:checked ~ .tabs .lf,#ro:checked ~ .tabs .lo{background:#7a1228;color:#f0d28a;border-color:#7a1228}
+#ro:checked ~ .g .offc{display:none}
+#rf:checked ~ .g .onc{display:none}
+.hc{position:relative;background:#fbf3e3;border:1.5px solid #b9772f;border-radius:16px;padding:18px 10px 14px;text-align:center;box-shadow:0 10px 24px rgba(74,10,23,.12);animation:rise .9s ease both;overflow:hidden}
+.hc::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.hc.ld{border-color:#d4a24c;box-shadow:0 0 0 3px #f2e6d2,0 0 0 4.5px #b9772f,0 10px 24px rgba(74,10,23,.15)}
+.hc.ld::after{content:'';position:absolute;top:0;bottom:0;width:60px;left:-100px;background:linear-gradient(100deg,transparent,rgba(212,162,76,.35),transparent);animation:shine 5s ease-in-out infinite}
+.hr{position:absolute;top:12px;left:12px;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:15px;color:#8a5a1f}
+.hn{font-size:11px;font-weight:800;letter-spacing:.1em;color:#4a0a17;margin-top:6px}
+.hp{font-size:56px;line-height:1;font-weight:700;color:var(--t);margin-top:6px}
+.hl{font-size:10px;font-weight:800;letter-spacing:.2em;color:#8a5a1f;margin-top:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+button.tb{background:transparent;font-family:inherit}
+.tb.on{background:#7a1228;color:#f0d28a;border-color:#7a1228}
+.in{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #b9772f;border-radius:10px;font:inherit;background:#fffaf0;margin:6px 0;color:#33160f}
+.bt{padding:13px 22px;border-radius:99px;border:0;font:inherit;font-weight:800;background:#7a1228;color:#f6dfa0;cursor:pointer}
+.bt.g{background:transparent;color:#7a1228;border:1.5px solid #b9772f}.bt.r{background:#b3202a;color:#fff}
+.ev{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e0c590;border-radius:12px;background:#fbf3e3;margin:8px 0;cursor:pointer}
+.bd{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e6d3ae;color:#4a0a17;flex:none}
+.bd.dr{background:#e3ae1e}.bd.pb{background:#2c7a4b;color:#fff}.bd.cx{background:#b3202a;color:#fff}
+.mo{position:fixed;inset:0;background:rgba(40,10,15,.6);overflow:auto;z-index:9;padding:16px}
+.sheet{background:#f2e6d2;border-radius:16px;max-width:520px;margin:0 auto;padding:20px;border:2px solid #b9772f}
+.pl{border-top:1px solid #e0c590;padding-top:8px;margin-top:8px}
+[hidden]{display:none!important}</style></head><body><div class="k" style="min-height:100vh;padding:20px;max-width:640px;margin:0 auto">
+<div id="login" hidden style="text-align:center;padding-top:30px"><img src="qila.png" alt="" style="height:90px"><h1 class="d" style="font-size:40px;margin:10px 0;color:#7a1228">Kalika Admin</h1><input id="u" class="in" placeholder="Username" autocapitalize="none" autocomplete="username"><input id="p" class="in" type="password" placeholder="Password" autocomplete="current-password"><button class="bt" id="go" style="width:100%;margin-top:8px">Log in</button><p id="msg" style="color:#b3202a;font-weight:700"></p></div>
+<div id="app" hidden><div style="display:flex;justify-content:space-between;align-items:center"><h1 class="d" style="font-size:36px;margin:0;color:#7a1228">Kalika Admin</h1><button class="bt g" id="out">Log out</button></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0"><button class="bt" id="pa">Publish all drafts</button><button class="bt g" id="ad">+ Add event</button></div>
+<div style="display:flex;gap:8px"><button class="tb on" data-f="all">All</button><button class="tb" data-f="off">Offstage</button><button class="tb" data-f="on">Onstage</button></div>
+<input id="q" class="in" placeholder="Search events"><div id="evs"></div></div>
+<div id="ed" class="mo" hidden><div class="sheet" id="sheet"></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script><script src="admin.js"></script></body></html>

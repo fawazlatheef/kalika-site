@@ -1,0 +1,39 @@
+let EV=[],RS={},ST=[],cur=null,flt="all";
+const ORD=["1st","2nd","3rd"];
+const lbl=e=>{if(e.status==="cancelled")return['cx','Cancelled'];const r=RS[e.id];return!r?['','Not entered']:r.status==="published"?['pb','Published']:['dr','Draft']};
+async function boot(){const{data:{session}}=await sb.auth.getSession();if(session)start();else $("#login").hidden=false}
+$("#go").onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$("#u").value.trim().toLowerCase()+"@kalika.app",password:$("#p").value});if(error)$("#msg").textContent="Wrong username or password";else start()};
+$("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+async function start(){$("#login").hidden=true;$("#app").hidden=false;await refresh()}
+async function refresh(){const[e,r,s]=await Promise.all([sb.from("events").select("*").order("stage").order("no"),sb.from("results").select("*"),sb.from("students").select("name,house").order("name")]);
+if(e.error||r.error||s.error){alert("Could not load. Please log in again.");return}
+EV=e.data;RS={};r.data.forEach(x=>RS[x.event_id]=x);ST=s.data;draw()}
+function draw(){const q=$("#q").value.toLowerCase();
+$("#evs").innerHTML=EV.filter(e=>(flt==="all"||e.stage===flt)&&e.name.toLowerCase().includes(q)).map(e=>{const[c,t]=lbl(e);return`<div class="ev" data-id="${e.id}" style="${e.status==="cancelled"?"opacity:.55":""}"><div style="flex:1"><b>${esc(e.name)}</b><div style="font-size:12px;color:#8a5a1f">${e.stage==="off"?"Offstage":"Onstage"} &middot; ${e.kind}</div></div><span class="bd ${c}">${t}</span></div>`}).join("")||"<p>No events</p>";
+document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===flt))}
+$("#evs").onclick=e=>{const d=e.target.closest(".ev");if(d)edit(+d.dataset.id)};
+$("#q").oninput=draw;
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{flt=b.dataset.f;draw()});
+let pl=[];
+const opts=(a,v)=>a.map(([k,t])=>`<option value="${k}"${k===v?" selected":""}>${t}</option>`).join("");
+function rp(){const g=cur.kind==="group";$("#pls").innerHTML=pl.map((x,i)=>`<div class="pl"><div style="display:flex;gap:8px;align-items:center"><select class="in" style="width:88px;flex:none" data-i="${i}" data-k="p">${opts([[1,"1st"],[2,"2nd"],[3,"3rd"]],x.p)}</select><select class="in" style="flex:1;min-width:0" data-i="${i}" data-k="h"><option value="">House&hellip;</option>${opts(Object.keys(H).map(k=>[k,H[k].n]),x.h)}</select><button class="bt g" data-rm="${i}" aria-label="Remove" style="padding:10px 16px">&times;</button></div>${g?"":`<select class="in" data-i="${i}" data-k="n"><option value="">Student&hellip;</option>${ST.filter(s=>s.house===x.h).map(s=>`<option${s.name===x.n?" selected":""}>${esc(s.name)}</option>`).join("")}</select>`}</div>`).join("")}
+function edit(id){cur=EV.find(e=>e.id===id);const r=RS[id]||{};pl=r.places&&r.places.length?r.places.map(x=>({...x})):[{p:1},{p:2},{p:3}];
+$("#sheet").innerHTML=`<h3 class="d" style="font-size:28px;margin:0 0 8px">${esc(cur.name)}</h3><input id="en" class="in" value="${esc(cur.name)}"><div id="pls"></div><button class="bt g" id="ap" style="margin-top:10px">+ Add another place (tie)</button><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"><button class="bt g" id="sd">Save as draft</button><button class="bt" id="sp">Publish</button>${r.status==="published"?'<button class="bt g" id="un">Unpublish</button>':""}</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="bt g" id="cx">${cur.status==="cancelled"?"Restore event":"Cancel event"}</button><button class="bt r" id="dl">Delete permanently</button><button class="bt g" id="cl">Close</button></div>`;
+$("#ed").hidden=false;rp();
+$("#pls").onchange=e=>{const t=e.target,i=+t.dataset.i,k=t.dataset.k;if(k==="p")pl[i].p=+t.value;else if(k==="h"){pl[i].h=t.value||undefined;delete pl[i].n}else pl[i].n=t.value||undefined;rp()};
+$("#pls").onclick=e=>{const b=e.target.closest("[data-rm]");if(b){pl.splice(+b.dataset.rm,1);rp()}};
+$("#ap").onclick=()=>{pl.push({p:pl.length?pl[pl.length-1].p:1});rp()};
+$("#sd").onclick=()=>save("draft");$("#sp").onclick=()=>save("published");if($("#un"))$("#un").onclick=()=>save("draft");
+$("#cl").onclick=()=>$("#ed").hidden=true;
+$("#cx").onclick=async()=>{const c=cur.status!=="cancelled";if(c&&!confirm("Cancel this event? It will disappear from the site"+(r.status==="published"?" and its house points will be removed.":".")))return;await sb.from("events").update({status:c?"cancelled":"active"}).eq("id",cur.id);$("#ed").hidden=true;refresh()};
+$("#dl").onclick=async()=>{if(!confirm("Delete this event permanently? This cannot be undone."))return;await sb.from("events").delete().eq("id",cur.id);$("#ed").hidden=true;refresh()}}
+async function save(status){const g=cur.kind==="group",done=pl.filter(x=>x.h&&(g||x.n)).map(x=>g?{p:x.p,h:x.h}:{p:x.p,h:x.h,n:x.n}).sort((a,b)=>a.p-b.p);
+if(status==="published"){if(!done.some(x=>x.p===1))return alert("Add at least one 1st place first");if(pl.some(x=>x.h&&!g&&!x.n))return alert("Pick the student for every house you chose")}
+const nm=$("#en").value.trim();if(nm&&nm!==cur.name)await sb.from("events").update({name:nm}).eq("id",cur.id);
+const{error}=await sb.from("results").upsert({event_id:cur.id,status,published_at:status==="published"?new Date().toISOString():null,places:done});
+if(error)return alert("Could not save: "+error.message);$("#ed").hidden=true;refresh()}
+$("#pa").onclick=async()=>{const ids=Object.values(RS).filter(x=>x.status==="draft"&&x.places&&x.places.some(p=>p.p===1)).map(x=>x.event_id);if(!ids.length)return alert("No drafts ready to publish");if(!confirm("Publish "+ids.length+" drafts now?"))return;await sb.from("results").update({status:"published",published_at:new Date().toISOString()}).in("event_id",ids);refresh()};
+$("#ad").onclick=async()=>{const name=prompt("New event name?");if(!name)return;const stage=prompt("Stage: type off or on","on");const kind=prompt("Type individual or group","individual");
+if(!["off","on"].includes(stage)||!["individual","group"].includes(kind))return alert("Please type exactly off/on and individual/group");
+const no=Math.max(0,...EV.filter(e=>e.stage===stage).map(e=>e.no))+1;await sb.from("events").insert({no,name:name.trim(),stage,kind});refresh()};
+boot();
