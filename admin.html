@@ -46,8 +46,12 @@ body{margin:0}
 button.tb{background:transparent;font-family:inherit}
 .tb.on{background:#7a1228;color:#f0d28a;border-color:#7a1228}
 .in{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #b9772f;border-radius:10px;font:inherit;background:#fffaf0;margin:6px 0;color:#33160f}
-.bt{padding:13px 22px;border-radius:99px;border:0;font:inherit;font-weight:800;background:#7a1228;color:#f6dfa0;cursor:pointer}
-.bt.g{background:transparent;color:#7a1228;border:1.5px solid #b9772f}.bt.r{background:#b3202a;color:#fff}
+.bt{padding:12px 20px;border-radius:99px;border:1.5px solid transparent;font:inherit;font-weight:800;background:#7a1228;color:#f6dfa0;cursor:pointer;text-align:center;box-sizing:border-box}
+.bt.g{background:transparent;color:#7a1228;border-color:#b9772f}.bt.r{background:#b3202a;color:#fff}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.bg .full{grid-column:1/-1}
+.bg .bt{width:100%;padding:12px 10px;font-size:14px}
+.bg-sep{grid-column:1/-1;border-top:1px solid #e0c590;margin:4px 0}
 .ev{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e0c590;border-radius:12px;background:#fbf3e3;margin:8px 0;cursor:pointer}
 .bd{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e6d3ae;color:#4a0a17;flex:none}
 .bd.dr{background:#e3ae1e}.bd.pb{background:#2c7a4b;color:#fff}.bd.cx{background:#b3202a;color:#fff}
