@@ -62,6 +62,17 @@ html,body{overflow-x:hidden;max-width:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
 @media (min-width:1100px){.hero,.fb{max-width:1100px;margin-left:auto;margin-right:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}.fb{height:230px!important}}
 @media (max-width:360px){.pname{font-size:9px;letter-spacing:.04em}.prank{font-size:38px}.ppts{font-size:26px}.pod{gap:6px}.ch2{width:104px;font-size:11px}.cd{padding:16px}.gn{font-size:22px}.ttl,.d[style*="font-size:32px"]{font-size:28px!important}}
+@keyframes spup{from{transform:translateY(100%)}}
+.spw{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.spw[hidden]{display:none}
+.spk{position:absolute;top:0;right:0;bottom:0;left:0;background:rgba(42,16,21,.6)}
+.spsheet{position:relative;width:100%;max-width:460px;max-height:94vh;overflow:auto;background:#f2e6d2;border-radius:22px 22px 0 0;padding:12px 18px 22px;text-align:center;animation:spup .35s ease both;box-sizing:border-box}
+.sphd{width:44px;height:5px;border-radius:3px;background:#c9b48a;margin:0 auto 12px}
+#spimg{display:block;width:min(70vw,290px);max-height:50vh;object-fit:contain;margin:0 auto;border-radius:6px;box-shadow:0 8px 22px rgba(60,10,20,.3)}
+.spb2{height:48px;border-radius:99px;border:0;font:inherit;font-weight:800;background:#7a1228;color:#f6dfa0;width:100%;cursor:pointer}
+.spb2.g{background:transparent;color:#7a1228;border:1.5px solid #b9772f}
+.spg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media (min-width:700px){.spw{align-items:center}.spsheet{border-radius:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 button.tb{background:transparent;font-family:inherit}
 .tb.on{background:#7a1228;color:#f0d28a;border-color:#7a1228}
@@ -93,4 +104,5 @@ button.tb{background:transparent;font-family:inherit}
 </section>
 <div class="fb" style="position:relative;height:190px;margin-top:0"><div style="position:absolute;top:0;right:0;bottom:0;left:0;background:url(hero.jpg) 50% 100%/cover no-repeat"></div><div style="position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(#f2e6d2,transparent)"></div><div class="d" style="position:absolute;right:16px;bottom:12px;font-style:italic;font-weight:600;font-size:15px;color:#fbefd6;text-shadow:0 1px 4px rgba(60,5,15,.75)">Site by Fawaz, B.Ed. 24&ndash;26</div></div>
 </div>
+<div id="sp" class="spw" hidden role="dialog" aria-modal="true" aria-label="Share this result"><div class="spk" id="spk"></div><div class="spsheet"><div class="sphd"></div><div class="d" style="font-size:26px;font-weight:700;color:#7a1228;margin-bottom:10px">Share this result</div><img id="spimg" alt="Result image preview"><div style="font-size:12px;color:#6b4a2a;margin:12px 0 10px">This image is exactly what will be sent</div><button class="spb2" id="spShare">Share&hellip;</button><div class="spg"><button class="spb2 g" id="spSave">Save image</button><button class="spb2 g" id="spClose">Close</button></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script><script src="app.js"></script></body></html>

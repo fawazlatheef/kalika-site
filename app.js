@@ -51,7 +51,15 @@ else{pill(H[z.h].n,1008,my,z.h,sc);T(z.n,fit(z.n,1008-372*sc-20-nx,42*sc,800,"Mu
 x.drawImage(em,42,1190,81,108);x.drawImage(ql,924,1184,114,114);
 T("QILA Students' Union 2026\u201327",45,1236,"#4a0a17",700,"Cormorant Garamond");T("EMEA TRAINING COLLEGE KONDOTTY",23,1276,"#8a5a1f",800,"Mulish","center",2);
 x.lineWidth=9;x.strokeStyle="#b9772f";x.strokeRect(4.5,4.5,1071,1341);
-c.toBlob(async b=>{const f=new File([b],"kalika-"+e.name.replace(/\W+/g,"-").toLowerCase()+".png",{type:"image/png"});
-if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"Kalika 2026",text:e.name+" \u00B7 Kalika 2026 results"})}catch(_){}}
-else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f.name;a.click()}},"image/png")}
+c.toBlob(b=>{openSheet(b,new File([b],"kalika-"+e.name.replace(/\W+/g,"-").toLowerCase()+".png",{type:"image/png"}))},"image/png")}
+let spUrl="";
+function openSheet(b,f){if(spUrl)URL.revokeObjectURL(spUrl);spUrl=URL.createObjectURL(b);$("#spimg").src=spUrl;
+const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
+$("#spShare").hidden=!can;$("#spSave").className="spb2"+(can?" g":"");
+$("#spShare").onclick=async()=>{try{await navigator.share({files:[f]})}catch(_){}};
+$("#spSave").onclick=()=>{const a=document.createElement("a");a.href=spUrl;a.download=f.name;document.body.appendChild(a);a.click();a.remove()};
+$("#sp").hidden=false}
+const closeSp=()=>{$("#sp").hidden=true};
+$("#spClose").onclick=closeSp;$("#spk").onclick=closeSp;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSp()});
 load();sb.channel("r").on("postgres_changes",{event:"*",schema:"public",table:"results"},load).subscribe();setInterval(load,45000);
