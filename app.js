@@ -6,9 +6,12 @@ const SHARE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke=
 const chip=(k,t)=>`<span class="ch" style="background:${H[k].c};color:${tcol(k)}">${t||H[k].n}</span>`;
 const PL=(r,p)=>(r.places||[]).filter(x=>x.p===p);
 function points(){const p={red:0,blue:0,green:0,yellow:0};R.forEach(r=>{const t=PTS[r.events.kind];(r.places||[]).forEach(x=>{if(p[x.h]!==undefined)p[x.h]+=t[x.p-1]})});return p}
-function houses(){const p=points(),a=Object.keys(H).sort((x,y)=>p[y]-p[x]);
-$("#houses").innerHTML=a.map((k,i)=>{const rk=a.findIndex(z=>p[z]===p[k]),lead=rk===0&&p[k]>0;
-return `<div class="hc${lead?" ld":""}" style="--c:${H[k].c};--t:${H[k].t};animation-delay:${i*.15}s">${lead?CROWN:""}<div class="hr">${ORD[rk]}</div>${SHIELD}<div class="hn">${H[k].n.toUpperCase()}</div><div class="hp d">${p[k]}</div><div class="hl">POINTS</div></div>`}).join("")}
+let hk="";
+function houses(){const p=points(),a=Object.keys(H).sort((x,y)=>p[y]-p[x]),z=p[a[0]]===0,key=a.map(k=>k+p[k]).join();if(key===hk)return;hk=key;
+const HM=[185,140,115,90],HD=[300,235,190,150];
+$("#houses").innerHTML=[1,0,2,3].map((i,j)=>{const k=a[i],rk=z?3:a.findIndex(y=>p[y]===p[k]),lead=!z&&rk===0,n=H[k].n.toUpperCase().split(" ");
+return `<div class="pcol">${lead?CROWN2:""}<div class="pname">${n[0]}<br class="pbr"> ${n[1]}</div><div class="pblk" style="background:${H[k].c};color:${tcol(k)};--h:${HM[rk]}px;--hd:${HD[rk]}px;animation-delay:${j*.2}s"><div class="prank" style="color:${k==="yellow"?"#7a1228":"#f6dfa0"}">${z?"\u2013":rk+1}</div><div class="ppts">${p[k]}</div><div class="plab">POINTS</div></div></div>`}).join("")}
+const CROWN2='<div class="cr"><svg width="30" height="23" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18 L0 4 L7 9 L13 0 L19 9 L26 4 L24 18 Z" fill="#d4a24c"/></svg></div>';
 function line(r){const e=r.events,w=PL(r,1);return e.kind==="group"?`${e.name}: ${w.map(x=>H[x.h].n).join(" & ")} win`:`${e.name}: 1st ${w.map(x=>esc(x.n)+" ("+H[x.h].n+")").join(" & ")}`}
 function tape(){const a=R.slice(0,10).map(line).join(" \u25C6 ")||"Results will appear here as they are published";
 const s=`<span class="hf"><b style="background:#d4a24c;color:#4a0a17;padding:3px 10px;border-radius:4px;margin:0 14px">RESULT PUBLISHED</b>${a} \u25C6 </span>`;$("#tape").innerHTML=s+s}
