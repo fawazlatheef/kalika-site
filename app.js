@@ -1,3 +1,4 @@
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 let R=[],tab="off";
 const ORD=["1st","2nd","3rd","4th"],MED=["#e3b94a","#c9d0d8","#c98b55"];
 const CROWN='<span class="cr" style="position:absolute;top:10px;right:12px"><svg width="22" height="17" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18 L0 4 L7 9 L13 0 L19 9 L26 4 L24 18 Z" fill="#d4a24c"/></svg></span>';
@@ -16,8 +17,8 @@ function line(r){const e=r.events,w=PL(r,1);return e.kind==="group"?`${e.name}: 
 function tape(){const a=R.slice(0,10).map(line).join(" \u25C6 ")||"Results will appear here as they are published";
 const s=`<span class="hf"><b style="background:#d4a24c;color:#4a0a17;padding:3px 10px;border-radius:4px;margin:0 14px">RESULT PUBLISHED</b>${a} \u25C6 </span>`;$("#tape").innerHTML=s+s}
 function card(r,i){const e=r.events,g=e.kind==="group";let b="";
-if(g)b=PL(r,1).map(x=>`<div style="padding:18px;border-radius:12px;background:${H[x.h].c};color:${tcol(x.h)};text-align:center;margin-bottom:8px"><div style="font-size:12px;font-weight:800;letter-spacing:.16em;opacity:.85">WINNER</div><div class="d" style="font-size:40px;font-weight:700">${H[x.h].n}</div></div>`).join("")+`<div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap">${r.places.filter(x=>x.p>1).sort((m,n)=>m.p-n.p).map(x=>chip(x.h,ORD[x.p-1]+" "+H[x.h].n)).join("")}</div>`;
-else b=r.places.slice().sort((m,n)=>m.p-n.p).map(x=>`<div class="rw"><span class="md" style="background:${MED[x.p-1]}">${x.p}</span><b style="flex:1">${esc(x.n)}</b>${chip(x.h)}</div>`).join("");
+if(g)b=r.places.slice().sort((m,n)=>m.p-n.p).map(x=>`<div class="gr" style="background:${H[x.h].c};color:${tcol(x.h)}${x.p===1?";box-shadow:0 0 0 2px #fbf3e3,0 0 0 4px #d4a24c":""}"><span class="md" style="background:${MED[x.p-1]}">${x.p}</span><span class="d gn">${H[x.h].n}</span></div>`).join("");
+else b=r.places.slice().sort((m,n)=>m.p-n.p).map(x=>`<div class="rw"><span class="md" style="background:${MED[x.p-1]}">${x.p}</span><b style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(x.n)}</b><span class="ch2" style="background:${H[x.h].c};color:${tcol(x.h)}">${H[x.h].n}</span></div>`).join("");
 return `<div class="cd" style="animation-delay:${Math.min(i,6)*.1}s"><button class="sh" data-id="${r.event_id}" aria-label="Share result">${SHARE}</button><div style="font-size:12px;font-weight:800;letter-spacing:.14em;color:#8a5a1f">${e.stage==="off"?"OFFSTAGE":"ONSTAGE"} &middot; ${g?"GROUP":"INDIVIDUAL"}</div><div class="d" style="font-size:32px;font-weight:700;margin:4px 0 14px;padding-right:50px">${esc(e.name)}</div>${b}</div>`}
 function list(){const a=R.filter(r=>r.events.stage===tab);
 $("#list").innerHTML=a.length?a.map(card).join(""):`<div class="cd" style="text-align:center;padding:40px 22px;grid-column:1/-1"><div class="d" style="font-size:34px;font-weight:700;color:#7a1228">${tab==="on"?"Onstage events: coming soon":"Results will appear here soon"}</div></div>`;
@@ -34,7 +35,7 @@ const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.ge
 const T=(t,px,y,col,w,f,al,ls,xx)=>{x.font=`${w||800} ${px}px '${f||"Mulish"}',sans-serif`;x.fillStyle=col;x.textAlign=al||"center";x.letterSpacing=(ls||0)+"px";x.fillText(t,xx==null?540:xx,y)};
 const fit=(t,mx,px,w,f)=>{x.letterSpacing="0px";while(px>24){x.font=`${w} ${px}px '${f}',sans-serif`;if(x.measureText(t).width<=mx)break;px-=2}return px};
 const RR=(a,b,w,h,r,fill,st,lw)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(fill){x.fillStyle=fill;x.fill()}if(st){x.lineWidth=lw;x.strokeStyle=st;x.stroke()}};
-const pill=(t,xr,yc,k,s)=>{s=s||1;x.font=`800 ${30*s}px 'Mulish',sans-serif`;x.letterSpacing="0px";const w=x.measureText(t).width+54*s;RR(xr-w,yc-30*s,w,60*s,30*s,H[k].c);T(t,30*s,yc+11*s,tcol(k),800,"Mulish","center",0,xr-w/2);return w};
+const pill=(t,xr,yc,k,s)=>{s=s||1;x.font=`800 ${30*s}px 'Mulish',sans-serif`;x.letterSpacing="0px";const w=372*s;RR(xr-w,yc-30*s,w,60*s,30*s,H[k].c);T(t,30*s,yc+11*s,tcol(k),800,"Mulish","center",0,xr-w/2);return w};
 x.fillStyle="#f2e6d2";x.fillRect(0,0,1080,1350);x.drawImage(bg,0,-384,1080,1438);
 const gr=x.createLinearGradient(0,420,0,570);gr.addColorStop(0,"rgba(242,230,210,0)");gr.addColorStop(1,"#f2e6d2");x.fillStyle=gr;x.fillRect(0,420,1080,150);x.fillStyle="#f2e6d2";x.fillRect(0,570,1080,780);
 T("COLLEGE ARTS FEST \u00B7 RESULT",27,545,"#8a5a1f",800,"Mulish","center",6);
@@ -42,9 +43,11 @@ RR(60,570,960,160,18,"#7a1228","#d4a24c",6);RR(51,561,978,178,24,null,"#b9772f",
 T(e.name,fit(e.name,860,84,700,"Cormorant Garamond"),655,"#f6dfa0",700,"Cormorant Garamond");
 T((e.stage==="off"?"OFFSTAGE":"ONSTAGE")+" \u00B7 "+(g?"GROUP":"INDIVIDUAL"),27,705,"#e9d29a",800,"Mulish","center",5);
 const pls=(r.places||[]).slice().sort((m,n)=>m.p-n.p);
-if(g){const w=pls.filter(z=>z.p===1),bh=w.length>1?140:290;w.forEach((z,j)=>{const y=780+j*(bh+10);RR(42,y,996,bh,36,H[z.h].c);T("WINNER",w.length>1?24:30,y+(w.length>1?42:75),tcol(z.h),800,"Mulish","center",8);T(H[z.h].n,fit(H[z.h].n,900,w.length>1?72:120,700,"Cormorant Garamond"),y+(w.length>1?108:205),tcol(z.h),700,"Cormorant Garamond")});
-const o=pls.filter(z=>z.p>1).map(z=>[z.h,ORD[z.p-1]+" "+H[z.h].n]);if(o.length){x.font="800 30px 'Mulish',sans-serif";x.letterSpacing="0px";const wd=o.map(([,t])=>x.measureText(t).width+54),tot=wd.reduce((p,q)=>p+q,0)+16*(o.length-1),sc=Math.min(1,996/tot);let cx=540-tot*sc/2;const cy=780+w.length*(bh+10)+30;o.forEach(([k,t],i)=>{pill(t,cx+wd[i]*sc,cy,k,sc);cx+=(wd[i]+16)*sc})}}
-else if(pls.length){const st=Math.min(135,411/pls.length),rh=st-21,sc=rh/114;pls.forEach((z,j)=>{const y=780+j*st,my=y+rh/2,nx=42+128*sc;RR(42,y,996,rh,30*sc,"#fbf3e3","#e0c590",3);x.beginPath();x.arc(42+69*sc,my,39*sc,0,7);x.fillStyle=MED[z.p-1];x.fill();T(String(z.p),38*sc,my+13*sc,"#33160f",800,"Mulish","center",0,42+69*sc);const w=pill(H[z.h].n,1008,my,z.h,sc);T(z.n,fit(z.n,1008-w-20-nx,42*sc,800,"Mulish"),my+14*sc,"#33160f",800,"Mulish","left",0,nx)})}
+if(pls.length){const st=Math.min(135,411/pls.length),rh=st-21,sc=rh/114;pls.forEach((z,j)=>{const y=780+j*st,my=y+rh/2,nx=42+128*sc;
+RR(42,y,996,rh,30*sc,g?H[z.h].c:"#fbf3e3",g?null:"#e0c590",3);if(g&&z.p===1)RR(37,y-5,1006,rh+10,30*sc+5,null,"#d4a24c",4);
+x.beginPath();x.arc(42+69*sc,my,39*sc,0,7);x.fillStyle=MED[z.p-1];x.fill();T(String(z.p),38*sc,my+13*sc,"#33160f",800,"Mulish","center",0,42+69*sc);
+if(g)T(H[z.h].n,fit(H[z.h].n,800,64*sc,700,"Cormorant Garamond"),my+20*sc,tcol(z.h),700,"Cormorant Garamond","left",0,nx);
+else{pill(H[z.h].n,1008,my,z.h,sc);T(z.n,fit(z.n,1008-372*sc-20-nx,42*sc,800,"Mulish"),my+14*sc,"#33160f",800,"Mulish","left",0,nx)}})}
 x.drawImage(em,42,1190,81,108);x.drawImage(ql,924,1184,114,114);
 T("QILA Students' Union 2026\u201327",45,1236,"#4a0a17",700,"Cormorant Garamond");T("EMEA TRAINING COLLEGE KONDOTTY",23,1276,"#8a5a1f",800,"Mulish","center",2);
 x.lineWidth=9;x.strokeStyle="#b9772f";x.strokeRect(4.5,4.5,1071,1341);

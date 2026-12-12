@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kalika admin</title><meta name="robots" content="noindex">
-<meta name="theme-color" content="#7a1228"><link rel="icon" href="qila.png">
+<meta name="color-scheme" content="light"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#7a1228"><link rel="icon" href="qila.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Mulish:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
@@ -42,22 +42,23 @@ body{margin:0}
 .hn{font-size:11px;font-weight:800;letter-spacing:.1em;color:#4a0a17;margin-top:6px}
 .hp{font-size:56px;line-height:1;font-weight:700;color:var(--t);margin-top:6px}
 .hl{font-size:10px;font-weight:800;letter-spacing:.2em;color:#8a5a1f;margin-top:2px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 button.tb{background:transparent;font-family:inherit}
 .tb.on{background:#7a1228;color:#f0d28a;border-color:#7a1228}
 .in{width:100%;box-sizing:border-box;padding:13px;border:1.5px solid #b9772f;border-radius:10px;font:inherit;background:#fffaf0;margin:6px 0;color:#33160f}
-.bt{padding:13px 22px;border-radius:99px;border:0;font:inherit;font-weight:800;background:#7a1228;color:#f6dfa0;cursor:pointer}
+.bt{padding:0 16px;height:48px;border-radius:99px;border:0;font:inherit;font-weight:800;background:#7a1228;color:#f6dfa0;cursor:pointer}.bt.r{height:auto}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.dz{border-top:1px solid #dcc79b;margin-top:18px;padding-top:14px;text-align:center}.dzt{font-size:11px;font-weight:800;letter-spacing:.16em;color:#8a5a1f;margin-bottom:8px}
 .bt.g{background:transparent;color:#7a1228;border:1.5px solid #b9772f}.bt.r{background:#b3202a;color:#fff}
 .ev{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e0c590;border-radius:12px;background:#fbf3e3;margin:8px 0;cursor:pointer}
 .bd{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e6d3ae;color:#4a0a17;flex:none}
 .bd.dr{background:#e3ae1e}.bd.pb{background:#2c7a4b;color:#fff}.bd.cx{background:#b3202a;color:#fff}
-.mo{position:fixed;inset:0;background:rgba(40,10,15,.6);overflow:auto;z-index:9;padding:16px}
+.mo{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(40,10,15,.6);overflow:auto;z-index:9;padding:16px}
 .sheet{background:#f2e6d2;border-radius:16px;max-width:520px;margin:0 auto;padding:20px;border:2px solid #b9772f}
 .pl{border-top:1px solid #e0c590;padding-top:8px;margin-top:8px}
 [hidden]{display:none!important}</style></head><body><div class="k" style="min-height:100vh;padding:20px;max-width:640px;margin:0 auto">
 <div id="login" hidden style="text-align:center;padding-top:30px"><img src="qila.png" alt="" style="height:90px"><h1 class="d" style="font-size:40px;margin:10px 0;color:#7a1228">Kalika Admin</h1><input id="u" class="in" placeholder="Username" autocapitalize="none" autocomplete="username"><input id="p" class="in" type="password" placeholder="Password" autocomplete="current-password"><button class="bt" id="go" style="width:100%;margin-top:8px">Log in</button><p id="msg" style="color:#b3202a;font-weight:700"></p></div>
 <div id="app" hidden><div style="display:flex;justify-content:space-between;align-items:center"><h1 class="d" style="font-size:36px;margin:0;color:#7a1228">Kalika Admin</h1><button class="bt g" id="out">Log out</button></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0"><button class="bt" id="pa">Publish all drafts</button><button class="bt g" id="ad">+ Add event</button><button class="bt g" id="ra">Clear all results</button></div>
+<div class="g2" style="margin:14px 0"><button class="bt" id="pa" style="grid-column:1/-1">Publish all drafts</button><button class="bt g" id="ad">+ Add event</button><button class="bt g" id="ra">Clear all results</button></div>
 <div style="display:flex;gap:8px"><button class="tb on" data-f="all">All</button><button class="tb" data-f="off">Offstage</button><button class="tb" data-f="on">Onstage</button></div>
 <input id="q" class="in" placeholder="Search events"><div id="evs"></div></div>
 <div id="ed" class="mo" hidden><div class="sheet" id="sheet"></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script><script src="admin.js"></script></body></html>
