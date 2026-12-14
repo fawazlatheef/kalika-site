@@ -8,7 +8,7 @@ const chip=(k,t)=>`<span class="ch" style="background:${H[k].c};color:${tcol(k)}
 const PL=(r,p)=>(r.places||[]).filter(x=>x.p===p);
 function points(){const p={red:0,blue:0,green:0,yellow:0};R.forEach(r=>{const t=PTS[r.events.kind];(r.places||[]).forEach(x=>{if(p[x.h]!==undefined)p[x.h]+=t[x.p-1]})});return p}
 let hk="";
-function houses(){const p=points(),a=Object.keys(H).sort((x,y)=>p[y]-p[x]),z=p[a[0]]===0,key=a.map(k=>k+p[k]).join();if(key===hk)return;hk=key;
+function houses(){const p=points(),a=Object.keys(H).sort((x,y)=>p[y]-p[x]),z=p[a[0]]===0,key=a.map(k=>k+p[k]).join();$("#hpShare").hidden=z;if(key===hk)return;hk=key;
 const HM=[185,140,115,90],HD=[300,235,190,150];
 $("#houses").innerHTML=[1,0,2,3].map((i,j)=>{const k=a[i],rk=z?3:a.findIndex(y=>p[y]===p[k]),lead=!z&&rk===0,n=H[k].n.toUpperCase().split(" ");
 return `<div class="pcol">${lead?CROWN2:""}<div class="pname">${n[0]}<br class="pbr"> ${n[1]}</div><div class="pblk" style="background:${H[k].c};color:${tcol(k)};--h:${HM[rk]}px;--hd:${HD[rk]}px;animation-delay:${j*.2}s"><div class="prank" style="color:${k==="yellow"?"#7a1228":"#f6dfa0"}">${z?"\u2013":rk+1}</div><div class="ppts">${p[k]}</div><div class="plab">POINTS</div></div></div>`}).join("")}
@@ -27,7 +27,8 @@ async function load(){const{data,error}=await sb.from("results").select("*,event
 if(error){console.error(error);return}R=data||[];houses();tape();list()}
 $("#tOff").onclick=()=>{tab="off";list()};$("#tOn").onclick=()=>{tab="on";list()};
 $("#list").onclick=e=>{const b=e.target.closest(".sh");if(b)share(+b.dataset.id)};
-async function share(id){const r=R.find(z=>z.event_id===id),e=r.events,g=e.kind==="group";
+const hpRows=()=>{const p=points(),a=Object.keys(H).sort((m,n)=>p[n]-p[m]);return a.map(k=>({p:a.findIndex(y=>p[y]===p[k])+1,h:k,pts:p[k]}))};
+async function share(id,hp){const r=hp?null:R.find(z=>z.event_id===id),e=hp?{name:"House Points"}:r.events,g=!hp&&e.kind==="group";
 await Promise.all([document.fonts.load("700 40px 'Cormorant Garamond'"),document.fonts.load("800 30px Mulish")]);
 const L=s=>new Promise(o=>{const i=new Image();i.onload=()=>o(i);i.src=s});
 const[bg,em,ql]=await Promise.all([L("hero.jpg"),L("emea.png"),L("qila.png")]);
@@ -38,28 +39,28 @@ const RR=(a,b,w,h,r,fill,st,lw)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(fill){
 const pill=(t,xr,yc,k,s)=>{s=s||1;x.font=`800 ${30*s}px 'Mulish',sans-serif`;x.letterSpacing="0px";const w=372*s;RR(xr-w,yc-30*s,w,60*s,30*s,H[k].c);T(t,30*s,yc+11*s,tcol(k),800,"Mulish","center",0,xr-w/2);return w};
 x.fillStyle="#f2e6d2";x.fillRect(0,0,1080,1350);x.drawImage(bg,0,-384,1080,1438);
 const gr=x.createLinearGradient(0,420,0,570);gr.addColorStop(0,"rgba(242,230,210,0)");gr.addColorStop(1,"#f2e6d2");x.fillStyle=gr;x.fillRect(0,420,1080,150);x.fillStyle="#f2e6d2";x.fillRect(0,570,1080,780);
-T("COLLEGE ARTS FEST \u00B7 RESULT",27,545,"#8a5a1f",800,"Mulish","center",6);
+T("COLLEGE ARTS FEST \u00B7 "+(hp?"STANDINGS":"RESULT"),27,545,"#8a5a1f",800,"Mulish","center",6);
 RR(60,570,960,160,18,"#7a1228","#d4a24c",6);RR(51,561,978,178,24,null,"#b9772f",4);
 T(e.name,fit(e.name,860,84,700,"Cormorant Garamond"),655,"#f6dfa0",700,"Cormorant Garamond");
-T((e.stage==="off"?"OFFSTAGE":"ONSTAGE")+" \u00B7 "+(g?"GROUP":"INDIVIDUAL"),27,705,"#e9d29a",800,"Mulish","center",5);
-const pls=(r.places||[]).slice().sort((m,n)=>m.p-n.p);
+T(hp?"AFTER "+R.length+" RESULT"+(R.length===1?"":"S"):(e.stage==="off"?"OFFSTAGE":"ONSTAGE")+" \u00B7 "+(g?"GROUP":"INDIVIDUAL"),27,705,"#e9d29a",800,"Mulish","center",5);
+const pls=hp?hpRows():(r.places||[]).slice().sort((m,n)=>m.p-n.p),col=g||hp;
 if(pls.length){const st=Math.min(135,411/pls.length),rh=st-21,sc=rh/114;pls.forEach((z,j)=>{const y=780+j*st,my=y+rh/2,nx=42+128*sc;
-RR(42,y,996,rh,30*sc,g?H[z.h].c:"#fbf3e3",g?null:"#e0c590",3);if(g&&z.p===1)RR(37,y-5,1006,rh+10,30*sc+5,null,"#d4a24c",4);
-x.beginPath();x.arc(42+69*sc,my,39*sc,0,7);x.fillStyle=MED[z.p-1];x.fill();T(String(z.p),38*sc,my+13*sc,"#33160f",800,"Mulish","center",0,42+69*sc);
-if(g)T(H[z.h].n,fit(H[z.h].n,800,64*sc,700,"Cormorant Garamond"),my+20*sc,tcol(z.h),700,"Cormorant Garamond","left",0,nx);
+RR(42,y,996,rh,30*sc,col?H[z.h].c:"#fbf3e3",col?null:"#e0c590",3);if(col&&z.p===1)RR(37,y-5,1006,rh+10,30*sc+5,null,"#d4a24c",4);
+x.beginPath();x.arc(42+69*sc,my,39*sc,0,7);x.fillStyle=MED[z.p-1]||"#e6d3ae";x.fill();T(String(z.p),38*sc,my+13*sc,"#33160f",800,"Mulish","center",0,42+69*sc);
+if(col){T(H[z.h].n,fit(H[z.h].n,hp?560:800,64*sc,700,"Cormorant Garamond"),my+20*sc,tcol(z.h),700,"Cormorant Garamond","left",0,nx);if(hp)T(String(z.pts),84*sc,my+26*sc,tcol(z.h),700,"Cormorant Garamond","right",0,1008)}
 else{pill(H[z.h].n,1008,my,z.h,sc);T(z.n,fit(z.n,1008-372*sc-20-nx,42*sc,800,"Mulish"),my+14*sc,"#33160f",800,"Mulish","left",0,nx)}})}
 x.drawImage(em,42,1190,81,108);x.drawImage(ql,924,1184,114,114);
 T("QILA Students' Union 2026\u201327",45,1236,"#4a0a17",700,"Cormorant Garamond");T("EMEA TRAINING COLLEGE KONDOTTY",23,1276,"#8a5a1f",800,"Mulish","center",2);
 x.lineWidth=9;x.strokeStyle="#b9772f";x.strokeRect(4.5,4.5,1071,1341);
-c.toBlob(b=>{openSheet(b,new File([b],"kalika-"+e.name.replace(/\W+/g,"-").toLowerCase()+".png",{type:"image/png"}))},"image/png")}
+c.toBlob(b=>{openSheet(b,new File([b],"kalika-"+e.name.replace(/\W+/g,"-").toLowerCase()+".png",{type:"image/png"}),hp?"Share house points":"Share this result")},"image/png")}
 let spUrl="";
-function openSheet(b,f){if(spUrl)URL.revokeObjectURL(spUrl);spUrl=URL.createObjectURL(b);$("#spimg").src=spUrl;
+function openSheet(b,f,t){$("#spt").textContent=t||"Share this result";if(spUrl)URL.revokeObjectURL(spUrl);spUrl=URL.createObjectURL(b);$("#spimg").src=spUrl;
 const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
 $("#spShare").hidden=!can;$("#spSave").className="spb2"+(can?" g":"");
 $("#spShare").onclick=async()=>{try{await navigator.share({files:[f]})}catch(_){}};
 $("#spSave").onclick=()=>{const a=document.createElement("a");a.href=spUrl;a.download=f.name;document.body.appendChild(a);a.click();a.remove()};
 $("#sp").hidden=false}
 const closeSp=()=>{$("#sp").hidden=true};
-$("#spClose").onclick=closeSp;$("#spk").onclick=closeSp;
+$("#hpShare").onclick=()=>share(0,true);$("#spClose").onclick=closeSp;$("#spk").onclick=closeSp;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSp()});
 load();sb.channel("r").on("postgres_changes",{event:"*",schema:"public",table:"results"},load).subscribe();setInterval(load,45000);
