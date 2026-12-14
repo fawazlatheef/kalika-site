@@ -9,7 +9,7 @@ const PL=(r,p)=>(r.places||[]).filter(x=>x.p===p);
 function points(){const p={red:0,blue:0,green:0,yellow:0};R.forEach(r=>{const t=PTS[r.events.kind];(r.places||[]).forEach(x=>{if(p[x.h]!==undefined)p[x.h]+=t[x.p-1]})});return p}
 let hk="";
 function houses(){const p=points(),a=Object.keys(H).sort((x,y)=>p[y]-p[x]),z=p[a[0]]===0,key=a.map(k=>k+p[k]).join();$("#hpShare").hidden=z;if(key===hk)return;hk=key;
-const HM=[185,140,115,90],HD=[300,235,190,150];
+const HM=[200,165,140,120],HD=[320,265,220,180];
 $("#houses").innerHTML=[1,0,2,3].map((i,j)=>{const k=a[i],rk=z?3:a.findIndex(y=>p[y]===p[k]),lead=!z&&rk===0,n=H[k].n.toUpperCase().split(" ");
 return `<div class="pcol">${lead?CROWN2:""}<div class="pname">${n[0]}<br class="pbr"> ${n[1]}</div><div class="pblk" style="background:${H[k].c};color:${tcol(k)};--h:${HM[rk]}px;--hd:${HD[rk]}px;animation-delay:${j*.2}s"><div class="prank" style="color:${k==="yellow"?"#7a1228":"#f6dfa0"}">${z?"\u2013":rk+1}</div><div class="ppts">${p[k]}</div><div class="plab">POINTS</div></div></div>`}).join("")}
 const CROWN2='<div class="cr"><svg width="30" height="23" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 18 L0 4 L7 9 L13 0 L19 9 L26 4 L24 18 Z" fill="#d4a24c"/></svg></div>';
