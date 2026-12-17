@@ -75,6 +75,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
 @media (min-width:700px){.spw{align-items:center}.spsheet{border-radius:22px}}
 @media (max-width:360px){.ptl h2{font-size:34px!important}}
 .d,.prank,.ppts,.hp{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
+.awg{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.aw{position:relative;flex:0 0 calc(50% - 6px);box-sizing:border-box;background:#fbf3e3;border:1.5px solid #b9772f;border-radius:16px;padding:18px 10px 16px;text-align:center;box-shadow:0 10px 24px rgba(74,10,23,.1);animation:rise .9s ease both;min-width:0}
+.at{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;font-style:italic;color:#7a1228;margin-top:6px;line-height:1.1}
+.ar{width:34px;height:2px;background:#d4a24c;margin:9px auto}
+.an{font-size:13px;font-weight:800;color:#33160f;min-height:34px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.ab{display:inline-block;width:124px;max-width:100%;box-sizing:border-box;text-align:center;padding:5px 0;border-radius:99px;font-size:12px;font-weight:800;margin-top:6px}
+.sh2{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:1.5px solid #b9772f;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+@media (min-width:700px){.aw{flex:0 0 220px}}
+@media (max-width:360px){.at{font-size:18px}.ab{width:104px;font-size:11px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 button.tb{background:transparent;font-family:inherit}
 .tb.on{background:#7a1228;color:#f0d28a;border-color:#7a1228}
@@ -99,6 +108,7 @@ button.tb{background:transparent;font-family:inherit}
 <div class="tp" style="top:62px;transform:rotate(1.6deg);background:#d4a24c;color:#4a0a17;font-weight:800;font-size:13px;letter-spacing:.2em"><div class="tr" style="animation-direction:reverse;animation-duration:70s"><span class="hf">KALIKA 2026 &#9670; COLLEGE ARTS FEST &#9670; KALIKA 2026 &#9670; COLLEGE ARTS FEST &#9670; KALIKA 2026 &#9670; COLLEGE ARTS FEST &#9670; </span><span class="hf">KALIKA 2026 &#9670; COLLEGE ARTS FEST &#9670; KALIKA 2026 &#9670; COLLEGE ARTS FEST &#9670; KALIKA 2026 &#9670; COLLEGE ARTS FEST &#9670; </span></div></div>
 <div class="tp" style="top:34px;transform:rotate(-1.8deg);background:#7a1228;color:#f6dfa0;font-weight:800;font-size:15px;z-index:2"><div class="tr" id="tape"></div></div>
 </section><section style="max-width:780px;margin:0 auto;padding:6px 20px 56px;position:relative"><button class="sh" id="hpShare" hidden aria-label="Share house points" style="top:10px;right:20px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7a1228" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><div class="ptl"><h2 class="d" style="font-size:42px;margin:0;color:#7a1228">House Points</h2><div class="ru" style="width:64px;height:3px;background:#b9772f;margin:8px 0 26px"></div></div><div style="position:relative"><div class="pglow"></div><div class="pod" id="houses"></div><div class="pbase"></div></div></section>
+<section id="awardsSec" hidden style="max-width:1000px;margin:0 auto;padding:6px 20px 52px"><div style="text-align:center"><h2 class="d" style="font-size:42px;margin:0;color:#7a1228">Special Awards</h2><div style="width:64px;height:3px;background:#b9772f;margin:8px auto 24px"></div></div><div id="awards" class="awg"></div></section>
 <section style="max-width:1000px;margin:0 auto;padding:0 20px 60px"><h2 class="d" style="font-size:42px;margin:0 0 14px;color:#7a1228">Results</h2><div style="display:flex;gap:8px;margin-bottom:22px"><button class="tb on" id="tOff">Offstage</button><button class="tb" id="tOn">Onstage</button></div><div id="list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:20px"></div></section><section style="text-align:center;padding:10px 20px 28px">
 <div style="display:flex;justify-content:center;align-items:center;gap:18px"><img src="emea.png" alt="EMEA logo" style="height:54px"><img src="qila.png" alt="QILA logo" style="height:62px"></div>
 <div class="d" style="font-size:24px;font-weight:700;margin-top:10px;color:#4a0a17">QILA Students' Union 2026&ndash;27</div>

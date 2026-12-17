@@ -1,4 +1,4 @@
-let EV=[],RS={},ST=[],cur=null,flt="all";
+let AWD=[],AWE=false,EV=[],RS={},ST=[],cur=null,flt="all";
 const ORD=["1st","2nd","3rd"];
 const lbl=e=>{if(e.status==="cancelled")return['cx','Cancelled'];const r=RS[e.id];return!r?['','Not entered']:r.status==="published"?['pb','Published']:['dr','Draft']};
 async function boot(){const{data:{session}}=await sb.auth.getSession();if(session)start();else $("#login").hidden=false}
@@ -7,7 +7,7 @@ $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
 async function start(){$("#login").hidden=true;$("#app").hidden=false;await refresh()}
 async function refresh(){const[e,r,s]=await Promise.all([sb.from("events").select("*").order("stage").order("no"),sb.from("results").select("*"),sb.from("students").select("name,house").order("name")]);
 if(e.error||r.error||s.error){alert("Could not load. Please log in again.");return}
-EV=e.data;RS={};r.data.forEach(x=>RS[x.event_id]=x);ST=s.data;draw()}
+EV=e.data;RS={};r.data.forEach(x=>RS[x.event_id]=x);ST=s.data;const aw=await sb.from("awards").select("*").order("sort");AWE=!!aw.error;AWD=aw.error?[]:aw.data;drawAw();draw()}
 function draw(){const q=$("#q").value.toLowerCase();
 $("#evs").innerHTML=EV.filter(e=>(flt==="all"||e.stage===flt)&&e.name.toLowerCase().includes(q)).map(e=>{const[c,t]=lbl(e);return`<div class="ev" data-id="${e.id}" style="${e.status==="cancelled"?"opacity:.55":""}"><div style="flex:1"><b>${esc(e.name)}</b><div style="font-size:12px;color:#8a5a1f">${e.stage==="off"?"Offstage":"Onstage"} &middot; ${e.kind}</div></div><span class="bd ${c}">${t}</span></div>`}).join("")||"<p>No events</p>";
 document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===flt))}
@@ -38,4 +38,16 @@ $("#ad").onclick=async()=>{const name=prompt("New event name?");if(!name)return;
 if(!["off","on"].includes(stage)||!["individual","group"].includes(kind))return alert("Please type exactly off/on and individual/group");
 const no=Math.max(0,...EV.filter(e=>e.stage===stage).map(e=>e.no))+1;await sb.from("events").insert({no,name:name.trim(),stage,kind});refresh()};
 $("#ra").onclick=async()=>{if(prompt("This removes EVERY result and all house points. Type RESET to confirm.")!=="RESET")return;const{error}=await sb.from("results").delete().neq("event_id",0);if(error)return alert("Could not clear: "+error.message);refresh()};
+function drawAw(){$("#aws").innerHTML=AWE?'<p style="font-weight:700;color:#b3202a">Special awards are not set up yet. Run add-awards.sql in Supabase (SQL Editor) first.</p>':AWD.map(a=>{const[c,t]=a.status==="published"?["pb","Published"]:a.name?["dr","Draft"]:["","Not announced"];return`<div class="ev" data-aw="${a.slug}"><div style="flex:1"><b>${esc(a.title)}</b>${a.name?`<div style="font-size:12px;color:#8a5a1f">${esc(a.name)} &middot; ${H[a.house]?H[a.house].n:""}</div>`:""}</div><span class="bd ${c}">${t}</span></div>`}).join("")}
+$("#aws").onclick=e=>{const d=e.target.closest(".ev");if(d)editAw(d.dataset.aw)};
+function editAw(slug){const a=AWD.find(x=>x.slug===slug);let h0=a.house||"",n0=a.name||"";
+const opts=()=>ST.filter(s=>s.house===h0).map(s=>`<option${s.name===n0?" selected":""}>${esc(s.name)}</option>`).join("");
+$("#sheet").innerHTML=`<h3 class="d" style="font-size:28px;margin:0 0 8px">${esc(a.title)}</h3><select id="ah" class="in"><option value="">House&hellip;</option>${Object.keys(H).map(k=>`<option value="${k}"${h0===k?" selected":""}>${H[k].n}</option>`).join("")}</select><select id="an2" class="in"><option value="">Student&hellip;</option>${opts()}</select><div class="g2"><button class="bt g" id="asd">Save as draft</button><button class="bt" id="asp">Publish</button></div><div class="g2"><button class="bt g" id="acl">Clear</button><button class="bt g" id="acx">Close</button></div>`;
+$("#ed").hidden=false;
+$("#ah").onchange=()=>{h0=$("#ah").value;n0="";$("#an2").innerHTML='<option value="">Student&hellip;</option>'+opts()};
+const save=async st=>{const h=$("#ah").value,n=$("#an2").value;if(st==="published"&&(!h||!n))return alert("Pick the house and the student first");const{error}=await sb.from("awards").update({status:st,published_at:st==="published"?new Date().toISOString():null,house:h||null,name:n||null}).eq("slug",slug);if(error)return alert("Could not save: "+error.message);$("#ed").hidden=true;refresh()};
+$("#asd").onclick=()=>save("draft");$("#asp").onclick=()=>save("published");
+$("#acl").onclick=async()=>{if(!confirm("Clear this award?"))return;const{error}=await sb.from("awards").update({status:"draft",published_at:null,house:null,name:null}).eq("slug",slug);if(error)return alert("Could not clear: "+error.message);$("#ed").hidden=true;refresh()};
+$("#acx").onclick=()=>$("#ed").hidden=true}
+document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;$("#evpane").hidden=m!=="ev";$("#awpane").hidden=m!=="aw";document.querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m))});
 boot();
