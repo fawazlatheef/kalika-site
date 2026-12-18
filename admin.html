@@ -43,6 +43,7 @@ body{margin:0}
 .hp{font-size:56px;line-height:1;font-weight:700;color:var(--t);margin-top:6px}
 .hl{font-size:10px;font-weight:800;letter-spacing:.2em;color:#8a5a1f;margin-top:2px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;color-scheme:light}
+.fbx{background:#fbf3e3;border:1.5px solid #b9772f;border-radius:14px;padding:14px;margin:14px 0 6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 button.tb{background:transparent;font-family:inherit}
 .tb.on{background:#7a1228;color:#f0d28a;border-color:#7a1228}
@@ -58,7 +59,7 @@ button.tb{background:transparent;font-family:inherit}
 [hidden]{display:none!important}</style></head><body><div class="k" style="min-height:100vh;padding:20px;max-width:640px;margin:0 auto">
 <div id="login" hidden style="text-align:center;padding-top:30px"><img src="qila.png" alt="" style="height:90px"><h1 class="d" style="font-size:40px;margin:10px 0;color:#7a1228">Kalika Admin</h1><input id="u" class="in" placeholder="Username" autocapitalize="none" autocomplete="username"><input id="p" class="in" type="password" placeholder="Password" autocomplete="current-password"><button class="bt" id="go" style="width:100%;margin-top:8px">Log in</button><p id="msg" style="color:#b3202a;font-weight:700"></p></div>
 <div id="app" hidden><div style="display:flex;justify-content:space-between;align-items:center"><h1 class="d" style="font-size:36px;margin:0;color:#7a1228">Kalika Admin</h1><button class="bt g" id="out">Log out</button></div>
-<div style="display:flex;gap:8px;margin:14px 0 4px"><button class="tb on" data-m="ev">Events</button><button class="tb" data-m="aw">Special awards</button></div><div id="evpane"><div class="g2" style="margin:14px 0"><button class="bt" id="pa" style="grid-column:1/-1">Publish all drafts</button><button class="bt g" id="ad">+ Add event</button><button class="bt g" id="ra">Clear all results</button></div>
+<div class="fbx" id="fest"></div><div style="display:flex;gap:8px;margin:14px 0 4px"><button class="tb on" data-m="ev">Events</button><button class="tb" data-m="aw">Special awards</button></div><div id="evpane"><div class="g2" style="margin:14px 0"><button class="bt" id="pa" style="grid-column:1/-1">Publish all drafts</button><button class="bt g" id="ad">+ Add event</button><button class="bt g" id="ra">Clear all results</button></div>
 <div style="display:flex;gap:8px"><button class="tb on" data-f="all">All</button><button class="tb" data-f="off">Offstage</button><button class="tb" data-f="on">Onstage</button></div>
 <input id="q" class="in" placeholder="Search events"><div id="evs"></div></div><div id="awpane" hidden><div id="aws" style="margin-top:12px"></div></div></div>
 <div id="ed" class="mo" hidden><div class="sheet" id="sheet"></div></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script><script src="admin.js"></script><script>

@@ -1,4 +1,4 @@
-let AWD=[],AWE=false,EV=[],RS={},ST=[],cur=null,flt="all";
+let FS=false,FSE=false,AWD=[],AWE=false,EV=[],RS={},ST=[],cur=null,flt="all";
 const ORD=["1st","2nd","3rd"];
 const lbl=e=>{if(e.status==="cancelled")return['cx','Cancelled'];const r=RS[e.id];return!r?['','Not entered']:r.status==="published"?['pb','Published']:['dr','Draft']};
 async function boot(){const{data:{session}}=await sb.auth.getSession();if(session)start();else $("#login").hidden=false}
@@ -7,7 +7,7 @@ $("#out").onclick=async()=>{await sb.auth.signOut();location.reload()};
 async function start(){$("#login").hidden=true;$("#app").hidden=false;await refresh()}
 async function refresh(){const[e,r,s]=await Promise.all([sb.from("events").select("*").order("stage").order("no"),sb.from("results").select("*"),sb.from("students").select("name,house").order("name")]);
 if(e.error||r.error||s.error){alert("Could not load. Please log in again.");return}
-EV=e.data;RS={};r.data.forEach(x=>RS[x.event_id]=x);ST=s.data;const aw=await sb.from("awards").select("*").order("sort");AWE=!!aw.error;AWD=aw.error?[]:aw.data;drawAw();draw()}
+EV=e.data;RS={};r.data.forEach(x=>RS[x.event_id]=x);ST=s.data;const aw=await sb.from("awards").select("*").order("sort");AWE=!!aw.error;AWD=aw.error?[]:aw.data;const fs=await sb.from("settings").select("value").eq("key","fest_finished").maybeSingle();FSE=!!fs.error;FS=!fs.error&&!!fs.data&&fs.data.value==="true";drawFest();drawAw();draw()}
 function draw(){const q=$("#q").value.toLowerCase();
 $("#evs").innerHTML=EV.filter(e=>(flt==="all"||e.stage===flt)&&e.name.toLowerCase().includes(q)).map(e=>{const[c,t]=lbl(e);return`<div class="ev" data-id="${e.id}" style="${e.status==="cancelled"?"opacity:.55":""}"><div style="flex:1"><b>${esc(e.name)}</b><div style="font-size:12px;color:#8a5a1f">${e.stage==="off"?"Offstage":"Onstage"} &middot; ${e.kind}</div></div><span class="bd ${c}">${t}</span></div>`}).join("")||"<p>No events</p>";
 document.querySelectorAll("[data-f]").forEach(b=>b.classList.toggle("on",b.dataset.f===flt))}
@@ -50,4 +50,6 @@ $("#asd").onclick=()=>save("draft");$("#asp").onclick=()=>save("published");
 $("#acl").onclick=async()=>{if(!confirm("Clear this award?"))return;const{error}=await sb.from("awards").update({status:"draft",published_at:null,house:null,name:null}).eq("slug",slug);if(error)return alert("Could not clear: "+error.message);$("#ed").hidden=true;refresh()};
 $("#acx").onclick=()=>$("#ed").hidden=true}
 document.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const m=b.dataset.m;$("#evpane").hidden=m!=="ev";$("#awpane").hidden=m!=="aw";document.querySelectorAll("[data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m))});
+function drawFest(){$("#fest").innerHTML=FSE?'<p style="margin:0;font-weight:700;color:#b3202a">Fest status is not set up yet. Run update-awards2.sql in Supabase (SQL Editor) first.</p>':`<div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><div class="dzt" style="margin:0">FEST STATUS</div><div class="d" style="font-size:24px;font-weight:700">${FS?"Finished":"In progress"}</div></div><span class="bd ${FS?"pb":"dr"}">${FS?"Champions shown":"Leading"}</span></div><button class="bt${FS?" g":""}" id="ff" style="width:100%;margin-top:10px">${FS?"Reopen fest":"Mark fest as finished"}</button>`;
+if($("#ff"))$("#ff").onclick=async()=>{if(!confirm(FS?"Reopen the fest? The champions banner will go away.":"Mark the fest as finished? The site will show the champions."))return;const{error}=await sb.from("settings").upsert({key:"fest_finished",value:String(!FS)});if(error)return alert("Could not save: "+error.message);refresh()}}
 boot();
